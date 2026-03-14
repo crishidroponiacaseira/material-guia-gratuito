@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia Completo de Hidroponia Caseira — Cristina Marino</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #1a6e3c;
+    --green-mid: #2d8653;
+    --green-light: #e8f5ee;
+    --green-pale: #f4faf6;
+    --accent: #f0a500;
+    --text: #1e2a22;
+    --muted: #5a6b61;
+    --border: #c8ddd0;
+    --white: #ffffff;
+    --page-max: 860px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 400;
+    font-size: 17px;
+    line-height: 1.75;
+    color: var(--text);
+    background: #f0ede8;
+  }
+
+  /* ── LAYOUT ── */
+  .page {
+    max-width: var(--page-max);
+    margin: 0 auto;
+    background: var(--white);
+    box-shadow: 0 4px 40px rgba(0,0,0,0.12);
+  }
+
+  /* ── HEADER / COVER ── */
+  .cover {
+    background: linear-gradient(160deg, #0d4a26 0%, #1a6e3c 50%, #2d8653 100%);
+    padding: 72px 64px 56px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .cover-tag {
+    display: inline-block;
+    background: var(--accent);
+    color: #1e2a22;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 2px;
+    margin-bottom: 28px;
+    position: relative;
+  }
+  .cover h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    position: relative;
+  }
+  .cover h1 span { color: #a8e6bf; }
+  .cover-sub {
+    font-size: 20px;
+    color: rgba(255,255,255,0.82);
+    font-weight: 300;
+    font-style: italic;
+    margin-bottom: 36px;
+    position: relative;
+  }
+  .cover-author {
+    display: flex; align-items: center; gap: 14px;
+    position: relative;
+  }
+  .cover-author-dot {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; font-weight: 700; color: #1e2a22;
+    flex-shrink: 0;
+  }
+  .cover-author-info { color: rgba(255,255,255,0.85); font-size: 15px; }
+  .cover-author-info strong { color: #fff; display: block; font-size: 16px; }
+
+  /* ── BODY CONTENT ── */
+  .content { padding: 56px 64px; }
+
+  /* ── TYPOGRAPHY ── */
+  h2.part-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--green);
+    margin: 56px 0 8px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--green-light);
+  }
+  h2.chapter {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--text);
+    margin: 48px 0 20px;
+    line-height: 1.2;
+    padding-top: 4px;
+    border-top: 3px solid var(--green);
+    padding-top: 20px;
+  }
+  h3.section {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--green);
+    margin: 32px 0 12px;
+  }
+  h4.subsection {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: 0.5px;
+    margin: 20px 0 8px;
+    text-transform: uppercase;
+  }
+  p { margin-bottom: 12px; }
+  strong { font-weight: 700; color: var(--text); }
+
+  /* ── LISTS ── */
+  ul, ol {
+    padding-left: 24px;
+    margin-bottom: 14px;
+  }
+  ul { list-style: none; }
+  ul li { padding-left: 12px; position: relative; margin-bottom: 6px; }
+  ul li::before {
+    content: '→';
+    color: var(--green-mid);
+    position: absolute; left: -12px;
+    font-weight: 700; font-size: 13px;
+    top: 3px;
+  }
+  ol li { margin-bottom: 8px; padding-left: 4px; }
+
+  /* ── CALLOUTS ── */
+  .tip {
+    background: var(--green-pale);
+    border-left: 4px solid var(--green-mid);
+    padding: 14px 18px;
+    border-radius: 0 6px 6px 0;
+    margin: 16px 0;
+    font-size: 15.5px;
+    color: var(--green);
+  }
+  .tip::before { content: '💡 '; }
+
+  .warning {
+    background: #fffbec;
+    border-left: 4px solid var(--accent);
+    padding: 14px 18px;
+    border-radius: 0 6px 6px 0;
+    margin: 16px 0;
+    font-size: 15.5px;
+    color: #7a5800;
+  }
+  .warning::before { content: '⚠️ '; }
+
+  .danger {
+    background: #fff5f5;
+    border-left: 4px solid #d93025;
+    padding: 14px 18px;
+    border-radius: 0 6px 6px 0;
+    margin: 16px 0;
+    font-size: 15.5px;
+    color: #7a1a10;
+  }
+  .danger::before { content: '🚨 '; }
+
+  
+
+  /* ── CHECKLIST ── */
+  .checklist { list-style: none; padding-left: 0; }
+  .checklist li {
+    padding: 8px 12px 8px 36px;
+    position: relative;
+    margin-bottom: 4px;
+    background: var(--green-pale);
+    border-radius: 4px;
+  }
+  .checklist li::before {
+    content: '☐';
+    position: absolute; left: 10px;
+    color: var(--green);
+    font-size: 16px;
+  }
+
+  /* ── STATS ROW ── */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 24px 0;
+  }
+  .stat-box {
+    background: var(--green-pale);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 16px;
+    text-align: center;
+  }
+  .stat-box .number {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--green);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-box .label { font-size: 13px; color: var(--muted); font-weight: 600; }
+
+  /* ── COMPARISON TABLE ── */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 15px;
+  }
+  .compare-table th {
+    background: var(--green);
+    color: #fff;
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+  }
+  .compare-table td {
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .compare-table tr:nth-child(even) td { background: var(--green-pale); }
+
+  /* ── SYSTEM CARDS ── */
+  .system-card {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 20px 0;
+  }
+  .system-card-header {
+    background: var(--green);
+    color: #fff;
+    padding: 14px 20px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .system-card-header h4 { font-size: 17px; font-weight: 700; margin: 0; }
+  .system-card-header .stars { font-size: 14px; opacity: 0.85; }
+  .system-card-body { padding: 20px; }
+  .system-card-cols {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+  }
+  .col-label { font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+
+  /* ── STEP BOXES ── */
+  .steps { counter-reset: step; list-style: none; padding-left: 0; }
+  .steps li {
+    counter-increment: step;
+    padding: 14px 16px 14px 56px;
+    position: relative;
+    margin-bottom: 8px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: #fff;
+  }
+  .steps li::before {
+    content: counter(step);
+    position: absolute; left: 16px; top: 50%; transform: translateY(-50%);
+    width: 28px; height: 28px;
+    background: var(--green);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 13px;
+    line-height: 28px; text-align: center;
+  }
+
+  /* ── WEEK CARDS ── */
+  .week-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
+  .week-card {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .week-card-head {
+    padding: 10px 16px;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+  }
+  .week-card-body { padding: 14px 16px; font-size: 15px; }
+  .week-1 .week-card-head { background: #e3f4ea; color: var(--green); }
+  .week-2 .week-card-head { background: #c8e6d4; color: var(--green); }
+  .week-3 .week-card-head { background: #aad8be; color: #0d4a26; }
+  .week-4 .week-card-head { background: var(--green); color: #fff; }
+
+  /* ── PLANT TABLE ── */
+  .plant-table { width: 100%; border-collapse: collapse; font-size: 15px; margin: 16px 0; }
+  .plant-table th { background: var(--green); color: #fff; padding: 10px 14px; text-align: left; font-size: 13px; letter-spacing: 0.3px; }
+  .plant-table td { padding: 9px 14px; border-bottom: 1px solid var(--border); }
+  .plant-table tr:nth-child(even) td { background: var(--green-pale); }
+  .diff-1::after { content: '⭐'; }
+  .diff-2::after { content: '⭐⭐'; }
+  .diff-3::after { content: '⭐⭐⭐'; }
+
+  /* ── CTA BOXES ── */
+  .cta-full {
+    background: linear-gradient(135deg, #0d4a26 0%, #1a6e3c 100%);
+    border-radius: 12px;
+    padding: 40px 48px;
+    margin: 48px 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-full::before {
+    content: '📗';
+    position: absolute;
+    font-size: 120px;
+    opacity: 0.06;
+    top: -20px; right: 20px;
+    line-height: 1;
+  }
+  .cta-full .cta-tag {
+    display: inline-block;
+    background: var(--accent);
+    color: #1e2a22;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 2px;
+    margin-bottom: 16px;
+  }
+  .cta-full h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: #fff;
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+  .cta-full p { color: rgba(255,255,255,0.82); font-size: 16px; margin-bottom: 8px; }
+  .cta-full .cta-features {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+    margin: 20px 0;
+  }
+  .cta-full .feature-pill {
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .cta-full .cta-price {
+    font-size: 18px;
+    color: rgba(255,255,255,0.9);
+    margin: 16px 0 8px;
+  }
+  .cta-full .cta-price strong { color: var(--accent); font-size: 22px; }
+  .cta-full .cta-link {
+    display: inline-block;
+    background: var(--accent);
+    color: #1e2a22;
+    font-weight: 700;
+    font-size: 15px;
+    padding: 12px 28px;
+    border-radius: 4px;
+    text-decoration: none;
+    margin-top: 8px;
+    letter-spacing: 0.3px;
+  }
+
+  /* ── DISCRETE CTA FOOTER (every section) ── */
+  .cta-discrete {
+    margin: 40px 0 0;
+    padding: 12px 20px;
+    background: var(--green-pale);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  .cta-discrete strong { color: var(--green); }
+
+  /* ── DIVIDER ── */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 40px 0;
+  }
+
+  /* ── ABOUT ── */
+  .about-box {
+    display: flex; gap: 24px; align-items: flex-start;
+    background: var(--green-pale);
+    border-radius: 8px;
+    padding: 28px;
+    margin: 24px 0;
+  }
+  .about-initial {
+    width: 60px; height: 60px; flex-shrink: 0;
+    background: var(--green);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 26px; font-weight: 900; color: #fff;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--text);
+    padding: 32px 64px;
+    text-align: center;
+    color: rgba(255,255,255,0.6);
+    font-size: 13px;
+  }
+  .footer strong { color: #a8e6bf; }
+
+  /* ── TOC ── */
+  .toc {
+    background: var(--green-pale);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 28px 32px;
+    margin: 32px 0;
+  }
+  .toc h3 { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--green); margin-bottom: 16px; }
+  .toc ol { padding-left: 20px; }
+  .toc li { margin-bottom: 6px; font-size: 15px; }
+  .toc .part { font-weight: 700; color: var(--green); margin-top: 12px; margin-bottom: 4px; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; list-style: none; margin-left: -4px; }
+
+  /* ── RECIPE ── */
+  .recipe-card {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 20px 0;
+  }
+  .recipe-head {
+    background: var(--green);
+    color: #fff;
+    padding: 14px 20px;
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+  }
+  .recipe-body { padding: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .recipe-label { font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 680px) {
+    .cover { padding: 40px 28px 36px; }
+    .cover h1 { font-size: 32px; }
+    .content { padding: 32px 24px; }
+    .stats-row { grid-template-columns: 1fr; }
+    .system-card-cols { grid-template-columns: 1fr; }
+    .week-grid { grid-template-columns: 1fr; }
+    .recipe-body { grid-template-columns: 1fr; }
+    .footer { padding: 24px 24px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- COVER -->
+  <div class="cover">
+    <div class="cover-tag">Guia Gratuito • Versão 2.1 Revisada</div>
+    <h1>Guia Completo de<br><span>Hidroponia Caseira</span><br>para Iniciantes</h1>
+    <p class="cover-sub">Do Zero à Primeira Colheita em 30 Dias</p>
+    <div class="cover-author">
+      <div class="cover-author-dot">C</div>
+      <div class="cover-author-info">
+        <strong>Cristina Marino</strong>
+        Técnica em Agropecuária desde 2016 • +8 anos de experiência
+      </div>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- COMO USAR -->
+    <h2 class="chapter">🎯 Como Usar Este Guia</h2>
+    <p>Bem-vindo(a) ao mundo da hidroponia caseira! Este guia foi criado para uma coisa: fazer você colher sua primeira alface em 30 dias, mesmo que nunca tenha plantado nada na vida.</p>
+    <p>Não tem enrolação. Não tem teoria complicada. Só o que funciona na prática.</p>
+
+    <div class="toc">
+      <h3>Estrutura do Guia</h3>
+      <ol>
+        <li class="part">Parte 1 — Fundamentos</li>
+        <li>Capítulo 1: O que é hidroponia</li>
+        <li>Capítulo 2: Os 4 sistemas caseiros</li>
+        <li class="part">Parte 2 — Mãos à Obra</li>
+        <li>Capítulo 3: Montagem passo a passo (DWC)</li>
+        <li>Capítulo 4: Plantio e primeiros dias</li>
+        <li>Capítulo 5: Manutenção e cuidados</li>
+        <li class="part">Parte 3 — Cultivo</li>
+        <li>Capítulo 6: Cronograma de 30 dias</li>
+        <li>Capítulo 7: O que plantar</li>
+        <li>Capítulo 8: Receitas com sua colheita</li>
+        <li class="part">Parte 4 — Problemas</li>
+        <li>Capítulo 9: Troubleshooting</li>
+        <li class="part">Próximos Passos</li>
+        <li>Capítulo 10: Próximos passos</li>
+      </ol>
+    </div>
+
+    <p>⏱️ <strong>Tempo total do projeto:</strong> 1 fim de semana para montar + 30 dias até colheita</p>
+
+    <div class="cta-discrete"><strong>📗 Guia Completo Premium com 180 páginas disponível</strong> — mais abaixo você encontra todos os detalhes.</div>
+
+    <!-- ══════════════════════════════════════
+         PARTE 1
+    ═══════════════════════════════════════ -->
+    <h2 class="part-title">Parte 1 — Fundamentos</h2>
+
+    <h2 class="chapter">Capítulo 1: O que é Hidroponia (Sem Enrolação)</h2>
+
+    <h3 class="section">Definição Simples</h3>
+    <p>Hidroponia é cultivar plantas <strong>sem solo</strong>. No lugar da terra, as raízes ficam em contato direto com água enriquecida com todos os nutrientes que a planta precisa.</p>
+    <div class="tip">É como se você cortasse o intermediário (o solo) e entregasse o alimento direto na boca da planta.</div>
+
+    <h3 class="section">Por Que Funciona Tão Bem?</h3>
+    <table class="compare-table">
+      <thead><tr><th>No Solo Tradicional</th><th>Na Hidroponia</th></tr></thead>
+      <tbody>
+        <tr><td>Planta gasta energia procurando água</td><td>Água sempre disponível</td></tr>
+        <tr><td>Raízes se espalham procurando nutrientes</td><td>Nutrientes na dose certa, sempre</td></tr>
+        <tr><td>Crescimento variável (depende do solo)</td><td>Planta usa 100% da energia para crescer</td></tr>
+        <tr><td>Competição com ervas daninhas</td><td>Zero competição</td></tr>
+      </tbody>
+    </table>
+
+    <div class="stats-row">
+      <div class="stat-box"><div class="number">30d</div><div class="label">Alface (terra: 50d)</div></div>
+      <div class="stat-box"><div class="number">25d</div><div class="label">Rúcula (terra: 40d)</div></div>
+      <div class="stat-box"><div class="number">35d</div><div class="label">Manjericão (terra: 60d)</div></div>
+    </div>
+
+    <h3 class="section">É Seguro? É Natural?</h3>
+    <p>Os nutrientes são sintéticos, mas são os mesmos minerais que a planta absorveria do solo. Nitrogênio é nitrogênio — a planta não sabe a diferença. E você não usa agrotóxicos (porque não tem solo = não tem pragas de solo).</p>
+    <ul>
+      <li>Alface de mercado: 7–12 aplicações de veneno</li>
+      <li>Sua alface hidropônica: <strong>0 aplicações</strong></li>
+    </ul>
+
+    <h3 class="section">Vantagens e Desvantagens</h3>
+    <div class="system-card-cols" style="margin:16px 0;">
+      <div>
+        <h4 class="subsection">✅ Vantagens</h4>
+        <ul>
+          <li>Crescimento 30–50% mais rápido</li>
+          <li>Economiza 90% de água (ciclo fechado)</li>
+          <li>Zero ervas daninhas</li>
+          <li>Menos pragas</li>
+          <li>Funciona em 1m²</li>
+          <li>Colheita o ano todo</li>
+          <li>Controle total do que você come</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="subsection">❌ Desvantagens</h4>
+        <ul>
+          <li>Investimento inicial: R$120–150</li>
+          <li>Depende de eletricidade</li>
+          <li>Curva de aprendizado (2–3 semanas)</li>
+          <li>Mede pH e troca solução</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tip">Depois que você pega o jeito, é MAIS fácil que a horta tradicional.</div>
+
+    <div class="cta-discrete"><strong>📗 Quer dominar de vez?</strong> O Guia Completo Premium cobre nutrição avançada, automação e como gerar renda com sua produção.</div>
+
+    <h2 class="chapter">Capítulo 2: Os 4 Sistemas Caseiros</h2>
+
+    <!-- Kratky -->
+    <div class="system-card">
+      <div class="system-card-header">
+        <h4>Sistema Kratky — O Mais Simples</h4>
+        <span class="stars">⭐ Dificuldade baixa • R$ 15–30</span>
+      </div>
+      <div class="system-card-body">
+        <p>Recipiente com água + nutrientes. A planta fica suspensa com raízes parcialmente submersas. Conforme absorve a água, cria-se espaço de ar — raízes de cima respiram, raízes de baixo absorvem.</p>
+        <div class="system-card-cols">
+          <div>
+            <div class="col-label">Vantagens</div>
+            <ul><li>Custo quase zero</li><li>Sem bomba, sem eletricidade</li><li>Silencioso</li></ul>
+          </div>
+          <div>
+            <div class="col-label">Desvantagens</div>
+            <ul><li>Crescimento mais lento</li><li>Só folhosas pequenas</li><li>Completa água frequentemente</li></ul>
+          </div>
+        </div>
+        <div class="tip">Para quem é: Teste de 30 dias sem compromisso.</div>
+      </div>
+    </div>
+
+    <!-- DWC -->
+    <div class="system-card">
+      <div class="system-card-header" style="background:#0d4a26;">
+        <h4>Sistema DWC — Meu Favorito (Foco do Guia)</h4>
+        <span class="stars">⭐⭐ Equilibrado • R$ 120–150</span>
+      </div>
+      <div class="system-card-body">
+        <p><strong>DWC = Deep Water Culture</strong> (Cultivo em Água Profunda). Reservatório com água + nutrientes. Bomba de ar cria bolhas constantes. Raízes ficam totalmente submersas com oxigenação constante.</p>
+        <div class="system-card-cols">
+          <div>
+            <div class="col-label">Vantagens</div>
+            <ul><li>30–50% mais rápido que Kratky</li><li>Permite plantas maiores</li><li>Melhor custo-benefício</li></ul>
+          </div>
+          <div>
+            <div class="col-label">Desvantagens</div>
+            <ul><li>Precisa de energia (R$5/mês)</li><li>Bomba faz leve ruído</li></ul>
+          </div>
+        </div>
+        <div class="tip">Este guia vai focar 100% no DWC!</div>
+      </div>
+    </div>
+
+    <!-- NFT -->
+    <div class="system-card">
+      <div class="system-card-header" style="background:#5a6b61;">
+        <h4>Sistema NFT — Para Experientes</h4>
+        <span class="stars">⭐⭐⭐ Exige atenção • Escala profissional</span>
+      </div>
+      <div class="system-card-body">
+        <p>Canos horizontais levemente inclinados com bomba circulando solução nutritiva em filme fino pelas raízes. Alta capacidade (20–40 plantas), visual profissional.</p>
+        <div class="warning">Se a bomba falhar, plantas morrem em 2–3h. Requer conhecimento de encanamento. Para depois de dominar o DWC.</div>
+      </div>
+    </div>
+
+    <!-- Vertical -->
+    <div class="system-card">
+      <div class="system-card-header" style="background:#5a6b61;">
+        <h4>Sistema Vertical (Torre)</h4>
+        <span class="stars">⭐⭐ Moderado • Para espaços pequenos</span>
+      </div>
+      <div class="system-card-body">
+        <p>Estrutura vertical com vasos empilhados. Água goteja de cima para baixo aproveitando a altura. Máximo aproveitamento vertical, visual bonito. Ideal para apartamentos com varanda estreita.</p>
+      </div>
+    </div>
+
+    <div class="cta-discrete"><strong>📗 Guia Completo Premium</strong> — todos os sistemas detalhados, incluindo automação e montagem profissional.</div>
+
+    <!-- ══════════════════════════════════════
+         PARTE 2
+    ═══════════════════════════════════════ -->
+    <h2 class="part-title">Parte 2 — Mãos à Obra</h2>
+
+    <h2 class="chapter">Capítulo 3: Montagem Passo a Passo (DWC)</h2>
+
+    <div class="stats-row">
+      <div class="stat-box"><div class="number">2–3h</div><div class="label">Tempo necessário</div></div>
+      <div class="stat-box"><div class="number">⭐⭐</div><div class="label">Dificuldade média</div></div>
+      <div class="stat-box"><div class="number">1–2</div><div class="label">Pessoas (1 basta)</div></div>
+    </div>
+
+    <h3 class="section">Etapa 1: Preparar os Copos (30 min)</h3>
+    <p><strong>Objetivo:</strong> Fazer furos para as raízes crescerem.</p>
+    <ol class="steps">
+      <li>Marque os furos: com caneta, marque pontos a cada 1cm nas laterais E no fundo do copo. Total: 25–35 furos.</li>
+      <li>Fure com ferro de solda ou prego quente: segure o copo firmemente, aqueça o prego no fogão/isqueiro, fure devagar (plástico derrete fácil), limpe rebarbas com estilete.</li>
+      <li>Teste: encha o copo com água — deve escorrer livremente. Se não, adicione mais furos.</li>
+    </ol>
+    <p>Repita para todos os copos (4–6 unidades).</p>
+
+    <h3 class="section">Etapa 2: Preparar a Tampa (40 min)</h3>
+    <p><strong>Objetivo:</strong> Criar suportes para os copos.</p>
+    <ol class="steps">
+      <li>Meça o balde: anote o diâmetro interno. Corte o isopor com 2cm a mais.</li>
+      <li>Marque a posição dos copos: distribua igualmente com distância mínima de 10cm entre eles.</li>
+      <li>Faça os furos: use o copo como molde, contorne com caneta. Se for isopor: estilete afiado. Se for tampa plástica: broca de 25–30mm. O encaixe deve ser FIRME.</li>
+      <li>Teste de encaixe: copos devem ficar travados com a borda acima da tampa. Se muito apertado: lixe. Se frouxo: refaça ou use fita adesiva temporária.</li>
+    </ol>
+
+    <h3 class="section">Etapa 3: Montar Oxigenação (20 min)</h3>
+    <ol class="steps">
+      <li>Conecte a mangueira na bomba com encaixe firme (sem folga). Se necessário, use fita veda rosca.</li>
+      <li>Conecte a pedra porosa na outra ponta.</li>
+      <li>Teste antes de colocar no balde: coloque a pedra em um copo com água, ligue a bomba — deve criar bolhas abundantes.</li>
+    </ol>
+    <div class="warning">Se a bomba deve ficar FORA do recipiente, coloque-a ACIMA do nível da água. Se ficar abaixo, a água pode entrar e estragar o equipamento.</div>
+
+    <h3 class="section">Etapa 4: Preparar Solução Nutritiva (15 min)</h3>
+    <p><strong>Objetivo:</strong> Fazer a "comida" das plantas.</p>
+    <div class="danger">Ordem importa! Siga EXATAMENTE estes passos.</div>
+    <ol class="steps">
+      <li>Encha o balde com 10 litros de água da torneira (após 24h de descanso para tirar o cloro). Temperatura ambiente.</li>
+      <li>Adicione Nutriente A: 5ml por litro (para 10L = 50ml). Use seringa ou copo medidor. MEXA BEM por 1 minuto.</li>
+      <li>Espere 2 minutos.</li>
+      <li>Adicione Nutriente B: 5ml por litro (para 10L = 50ml). MEXA BEM por 1 minuto.</li>
+      <li>Meça o pH inicial: mergulhe a fita, espere 10 segundos, compare com a escala de cores. <strong>Ideal: 5.8–6.2</strong></li>
+      <li>Ajuste pH se necessário: pH &gt; 6.5 → 3–5 gotas de pH Down. pH &lt; 5.5 → 2–4 gotas de pH Up. Mexa, espere 5 min, meça novamente. Repita até acertar.</li>
+    </ol>
+    <div class="danger">NUNCA misture A+B diretamente! Eles precipitam e viram "pedra". Sempre dilua separadamente.</div>
+    <div class="tip">Vá devagar. É mais fácil adicionar do que remover.</div>
+
+    <h3 class="section">Etapa 5: Montagem Final (30 min)</h3>
+    <ol class="steps">
+      <li>Coloque a pedra porosa no centro do fundo do balde. A mangueira sai por cima (passe por um dos furos dos copos ou faça pequeno furo na lateral).</li>
+      <li>Adicione a solução nutritiva até 2–3cm abaixo da tampa.</li>
+      <li>Ligue a bomba: conecte na tomada. Muitas bolhas = bom!</li>
+      <li>Encaixe a tampa com cuidado para não desconectar a mangueira.</li>
+      <li>Prepare os copos com argila expandida (lave para remover o pó, encha até 3/4).</li>
+      <li>Encaixe copos na tampa: empurre até o fundo tocar a água (1–2cm dentro).</li>
+    </ol>
+    <div class="tip" style="font-weight:700; font-size:17px;">✅ PRONTO! Sistema montado!</div>
+
+    <h3 class="section">Checklist Pré-Plantio</h3>
+    <ul class="checklist">
+      <li>Bomba funcionando (bolhas visíveis)</li>
+      <li>Copos firmes (não caem)</li>
+      <li>Água 1–2cm dentro dos copos</li>
+      <li>pH entre 5.8–6.2</li>
+      <li>Não vaza água</li>
+      <li>Tampa bloqueia luz (teste com lanterna)</li>
+    </ul>
+
+    <div class="cta-discrete"><strong>📗 Guia Completo Premium</strong> — montagem avançada, automação e sistemas profissionais detalhados.</div>
+
+    <h2 class="chapter">Capítulo 4: Plantio e Primeiros Dias</h2>
+
+    <h3 class="section">Obtendo Mudas</h3>
+    <div class="system-card-cols" style="margin:16px 0; gap:20px;">
+      <div style="border:1px solid var(--border); border-radius:8px; padding:20px;">
+        <h4 class="subsection">⭐ Opção 1: Comprar Mudas Prontas (Recomendo)</h4>
+        <ul>
+          <li>Começa na frente (economiza 2–3 semanas)</li>
+          <li>Taxa de sucesso alta</li>
+          <li>Aprende o sistema antes de germinar</li>
+        </ul>
+        <p style="margin-top:10px;"><strong>Onde:</strong> Garden centers, CEASA (mais barato), produtores locais</p>
+        <p><strong>Preço:</strong> R$1,50–3,00 cada</p>
+        <div class="tip">Compre mudas de 15–20 dias (com 4–6 folhas verdadeiras).</div>
+      </div>
+      <div style="border:1px solid var(--border); border-radius:8px; padding:20px;">
+        <h4 class="subsection">Opção 2: Germinar Sementes</h4>
+        <ul>
+          <li>Mais barato e mais variedade</li>
+          <li>Satisfação de ver desde o início</li>
+          <li>Adiciona 2–3 semanas ao processo</li>
+        </ul>
+        <div class="tip" style="margin-top:10px;"><strong>Recomendação:</strong> Primeira vez? Compre mudas. Segundo ciclo? Germine.</div>
+      </div>
+    </div>
+
+    <h3 class="section">Transferindo Mudas Para o Sistema</h3>
+    <ol class="steps">
+      <li>Retire a muda do recipiente: regue bem antes, vire de cabeça para baixo, bata levemente no fundo.</li>
+      <li>Remova PARTE da terra: deixe 30–40% da terra nas raízes para protegê-las no início.</li>
+      <li>Posicione no copo: faça "buraco" na argila, coloque a muda e complete com mais argila ao redor. Raízes devem ficar dentro do copo.</li>
+      <li>Ajuste a altura: talo acima da argila, primeiras folhas 3–5cm acima do copo. Não enterre demais.</li>
+      <li>Primeira rega da argila: regue com água da solução até a argila ficar úmida. Isso ajuda as raízes a "encontrar" a água.</li>
+      <li>Repita para todas as mudas.</li>
+    </ol>
+    <div class="tip">Feito! Agora é esperar.</div>
+
+    <h3 class="section">Primeiros 7 Dias (Crítico)</h3>
+    <table class="compare-table">
+      <thead><tr><th>Dias</th><th>O que esperar</th><th>O que fazer</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1–2</strong></td><td>Planta pode murchar (normal — estresse da transferência)</td><td>Regue argila 1x/dia. Não mexa no sistema.</td></tr>
+        <tr><td><strong>3–4</strong></td><td>Planta se recupera. Folhas voltam firmes. Raízes novas crescem.</td><td>Continue observando. Verifique bomba.</td></tr>
+        <tr><td><strong>5–7</strong></td><td>Raízes brancas aparecem embaixo do copo. Crescimento acelera.</td><td>Para de regar argila. Raízes já alcançaram a água.</td></tr>
+      </tbody>
+    </table>
+    <div class="tip">Não mexa muito! Deixa a planta se adaptar.</div>
+
+    <h3 class="section">Problemas Comuns (e Soluções)</h3>
+    <p><strong>Muda murcha no 1º dia:</strong> Estresse de transplante (normal). Regue argila, verifique se raízes tocam a água. Dê 48h. Se não melhorar: replante.</p>
+    <p><strong>Folhas amarelando:</strong> pH fora da faixa OU muita luz. Meça o pH e ajuste para 5.8–6.2. Se no sol direto, dê sombra parcial.</p>
+    <p><strong>Raízes não aparecem:</strong> Copos altos demais. Abaixe os copos ou adicione mais água.</p>
+    <p><strong>Algas na argila:</strong> Luz entrando. Cubra argila com papel alumínio ou use copos opacos.</p>
+    <p><strong>Bomba parou:</strong> Agite a água manualmente imediatamente. Troque a bomba urgente. Plantas sobrevivem 4–6h sem oxigenação.</p>
+
+    <div class="cta-discrete"><strong>📗 Guia Completo Premium</strong> — capítulo inteiro de germinação de sementes, irrigação automatizada e muito mais.</div>
+
+    <h2 class="chapter">Capítulo 5: Manutenção e Cuidados</h2>
+
+    <h3 class="section">Rotina Semanal Simplificada</h3>
+    <table class="compare-table">
+      <thead><tr><th>Dia</th><th>Tarefa</th><th>Tempo</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Segunda</strong></td><td>Medir pH, ajustar se necessário, anotar</td><td>10 min</td></tr>
+        <tr><td><strong>Quarta</strong></td><td>Nível da água, completar se baixou, verificar bomba</td><td>5 min</td></tr>
+        <tr><td><strong>Sexta</strong></td><td>Medir pH, observar raízes, limpar algas, fotografar</td><td>15 min</td></tr>
+        <tr><td><strong>A cada 15d</strong></td><td>Trocar solução completa, lavar reservatório, calibrar medidor</td><td>30 min</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Total: ~30 minutos/semana</strong></p>
+
+    <h3 class="section">Como Medir e Ajustar pH</h3>
+    <p>Frequência: 2x/semana (segunda e sexta)</p>
+    <ol class="steps">
+      <li>Colete 50ml de amostra do reservatório.</li>
+      <li>Meça: fita (mergulhe 10s, compare a cor) ou digital (aguarde leitura estável).</li>
+      <li>Interprete: 5.8–6.2 ✅ | 6.3–6.8 ⚠️ ajuste | &gt;6.8 🚨 ajuste AGORA | 5.2–5.7 ⚠️ ajuste | &lt;5.2 🚨 ajuste AGORA</li>
+      <li>pH ALTO: 3–5 gotas de pH Down, mexa 1 min, espere 10 min, meça novamente.</li>
+      <li>pH BAIXO: 2–3 gotas de pH Up, mexa 1 min, espere 10 min, meça novamente.</li>
+      <li>Anote: data / pH medido / correção / pH final.</li>
+    </ol>
+    <div class="warning">pH Up é mais "forte". Use menos gotas!</div>
+    <div class="tip">Com o tempo você vai decorar quanto seu sistema precisa. Ex: "Meu sistema sempre precisa de 5 gotas de Down na segunda-feira".</div>
+
+    <h3 class="section">Completar Água Evaporada</h3>
+    <ol class="steps">
+      <li>Use água da torneira após 24h de descanso (ou use anti-cloro).</li>
+      <li>Complete até o nível original: 1–2cm dentro dos copos. Não encha demais.</li>
+      <li>NÃO adicione nutrientes — só água pura. Exceção: se evaporou mais de 50% da água, adicione metade da dose.</li>
+    </ol>
+
+    <h3 class="section">Trocar Solução Nutritiva (A Cada 15 Dias)</h3>
+    <ol class="steps">
+      <li>Dia antes: pare de adicionar água (deixar baixar).</li>
+      <li>Tire as plantas com cuidado e coloque em vasilha com água. Não deixe raízes secarem!</li>
+      <li>Descarte a solução velha (pode usar diluída 50% para regar vasos).</li>
+      <li>Lave o reservatório com água + esponja. Sem sabão!</li>
+      <li>Prepare solução nova: igual ao início <strong>(ver Capítulo 3, Etapa 4)</strong>.</li>
+      <li>Retorne as plantas e verifique a altura (fundo na água).</li>
+    </ol>
+
+    <h3 class="section">Poda e Colheita Parcial (Ervas)</h3>
+    <p>Alface não precisa de poda — cresce até o tamanho final e colhe. Ervas (manjericão, hortelã) precisam de poda quando atingem 15cm ou antes de florir (a flor deixa as folhas amargas).</p>
+    <ol class="steps">
+      <li>Corte 0,5cm acima do nó (onde sai par de folhas). A planta bifurca e fica mais cheia.</li>
+      <li>Use tesoura limpa (álcool antes de cortar para evitar infecção).</li>
+      <li>Colheita parcial: retire folhas de baixo, deixe 4–6 folhas no topo. A planta continua crescendo.</li>
+    </ol>
+    <div class="tip">Isso estimula a produção contínua!</div>
+
+    <!-- CTA 1 COM LINK -->
+    <div class="cta-full">
+      <div class="cta-tag">Quer ir mais fundo?</div>
+      <h3>Guia Completo Premium<br>180 páginas de hidroponia caseira</h3>
+      <p>20 capítulos práticos em 7 partes essenciais — do básico ao nível avançado.</p>
+      <div class="cta-features">
+        <span class="feature-pill">🌱 Fundamentos</span>
+        <span class="feature-pill">🔧 Construção Prática</span>
+        <span class="feature-pill">💧 Nutrição das Plantas</span>
+        <span class="feature-pill">☀️ Condições Perfeitas</span>
+        <span class="feature-pill">💰 Colheita & Escala</span>
+        <span class="feature-pill">🚀 Nível Avançado</span>
+      </div>
+      <p><strong style="color:#a8e6bf;">🎁 Bônus:</strong> Planilha Premium · Guia de Fornecedores · Grupo Privado · Atualizações Gratuitas</p>
+      <p class="cta-price">R$97,00 | 10x de R$9,70 sem juros | <strong>Pix: R$87,00</strong></p>
+      <a class="cta-link" href="https://go.hotmart.com/V103949404T" target="_blank">👉 Quero o Guia Completo</a>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         PARTE 3
+    ═══════════════════════════════════════ -->
+    <h2 class="part-title">Parte 3 — Cultivo</h2>
+
+    <h2 class="chapter">Capítulo 6: Cronograma de 30 Dias</h2>
+
+    <div class="week-grid">
+      <div class="week-card week-1">
+        <div class="week-card-head">Semana 1 — Adaptação</div>
+        <div class="week-card-body">
+          <p><strong>Dia 1:</strong> Monte sistema (Cap. 3), transfira mudas (Cap. 4), fotografe, pH 6.0</p>
+          <p><strong>Dias 2–3:</strong> Plantas podem murchar (normal). Regue argila 1x/dia.</p>
+          <p><strong>Dias 4–5:</strong> Recuperação. Primeiras raízes aparecem. Meça pH.</p>
+          <p><strong>Dias 6–7:</strong> Raízes chegam na água. Crescimento acelera.</p>
+        </div>
+      </div>
+      <div class="week-card week-2">
+        <div class="week-card-head">Semana 2 — Crescimento Inicial</div>
+        <div class="week-card-body">
+          <p><strong>Dia 8:</strong> Meça nível da água. Foto (compare ao Dia 1).</p>
+          <p><strong>Dia 10:</strong> Mede pH, ajusta. Folhas devem estar verde escuro.</p>
+          <p><strong>Dia 12:</strong> Raízes brancas e abundantes? Se marrons: Cap. 9.</p>
+          <p><strong>Dia 14:</strong> TROCA DE SOLUÇÃO (seguir Cap. 5).</p>
+        </div>
+      </div>
+      <div class="week-card week-3">
+        <div class="week-card-head">Semana 3 — Crescimento Acelerado</div>
+        <div class="week-card-body">
+          <p><strong>Dias 15–17:</strong> Crescimento visível diário. Novas folhas a cada 2 dias.</p>
+          <p><strong>Dia 18:</strong> Mede pH. Sistema já estável.</p>
+          <p><strong>Dia 20:</strong> Alface: 10–12 folhas. Rúcula: 8–10 folhas.</p>
+          <p><strong>Dia 21:</strong> Fotografe e celebre!</p>
+        </div>
+      </div>
+      <div class="week-card week-4">
+        <div class="week-card-head">Semana 4 — Colheita! 🎉</div>
+        <div class="week-card-body">
+          <p><strong>Dias 22–25:</strong> Últimos dias de crescimento. Só observe.</p>
+          <p><strong>Dia 26:</strong> Alface &gt; 20cm de diâmetro? Rúcula &gt; 15cm?</p>
+          <p><strong>Dia 28:</strong> Segunda troca de solução.</p>
+          <p><strong>Dia 30:</strong> 🎉 COLHEITA!!!</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="section">Procedimento de Colheita</h3>
+    <p><strong>Alface:</strong> Corte na base com faca afiada, rente à argila. Lave em água corrente. Consome na hora ou guarda 7–10 dias na geladeira.</p>
+    <p><strong>Rúcula/Ervas — colheita parcial:</strong> Corte folhas externas, deixe 4–6 folhas centrais. A planta continua produzindo.</p>
+    <p>Após colheita: limpe o sistema, prepare nova solução e plante o próximo lote!</p>
+
+    <div class="cta-discrete"><strong>📗 Guia Completo Premium</strong> — calendário de plantio sucessivo, combinações avançadas e como vender sua produção.</div>
+
+    <h2 class="chapter">Capítulo 7: O que Plantar</h2>
+
+    <h3 class="section">Alfaces e Folhosas</h3>
+    <table class="plant-table">
+      <thead><tr><th>Planta</th><th>Germinação</th><th>Colheita</th><th>Dificuldade</th><th>Dica</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Alface Crespa Verde</strong></td><td>5–7d</td><td>30–35d</td><td class="diff-1"></td><td>Ideal para iniciantes</td></tr>
+        <tr><td><strong>Alface Americana</strong></td><td>5–7d</td><td>40–45d</td><td class="diff-2"></td><td>Ótima para hambúrguer</td></tr>
+        <tr><td><strong>Alface Roxa</strong></td><td>5–7d</td><td>35–40d</td><td class="diff-1"></td><td>Visual bonito</td></tr>
+        <tr><td><strong>Alface Romana</strong></td><td>5–7d</td><td>35–40d</td><td class="diff-1"></td><td>Caesar salad</td></tr>
+        <tr><td><strong>Rúcula</strong></td><td>3–5d</td><td>25–30d</td><td class="diff-1"></td><td>Colha antes de florir</td></tr>
+        <tr><td><strong>Agrião</strong></td><td>4–7d</td><td>20–25d</td><td class="diff-1"></td><td>AMA hidroponia</td></tr>
+        <tr><td><strong>Espinafre</strong></td><td>7–10d</td><td>40–50d</td><td class="diff-2"></td><td>Água &lt; 22°C</td></tr>
+        <tr><td><strong>Acelga</strong></td><td>7–10d</td><td>50–60d</td><td class="diff-2"></td><td>Folhas grandes</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="section">Ervas Aromáticas</h3>
+    <table class="plant-table">
+      <thead><tr><th>Erva</th><th>1ª Colheita</th><th>Dificuldade</th><th>Atenção</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Manjericão</strong></td><td>35–40d</td><td class="diff-2"></td><td>Nunca deixe florir!</td></tr>
+        <tr><td><strong>Hortelã</strong></td><td>30d</td><td class="diff-1"></td><td>Cresce MUITO — cultive separada</td></tr>
+        <tr><td><strong>Cebolinha</strong></td><td>40d</td><td class="diff-1"></td><td>Corte e deixe crescer de novo</td></tr>
+        <tr><td><strong>Salsa/Salsinha</strong></td><td>50–60d</td><td class="diff-2"></td><td>Germinação difícil — compre muda</td></tr>
+        <tr><td><strong>Coentro</strong></td><td>35–40d</td><td class="diff-2"></td><td>Flor rápida em calor</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="section">O que NÃO Cultivar em DWC</h3>
+    <ul>
+      <li>❌ Raízes (cenoura, rabanete): precisam de substrato sólido</li>
+      <li>❌ Melões, abóboras: muito pesado, suporte enorme</li>
+      <li>❌ Batata, mandioca: sistema errado</li>
+      <li>❌ Frutas grandes (melancia)</li>
+    </ul>
+
+    <h3 class="section">Calendário de Plantio Sucessivo</h3>
+    <p>Estratégia: plante a cada 2 semanas = colheita contínua!</p>
+    <table class="compare-table">
+      <thead><tr><th>Semana</th><th>Ação</th></tr></thead>
+      <tbody>
+        <tr><td>Semana 1</td><td>Planta 4 alfaces</td></tr>
+        <tr><td>Semana 3</td><td>Planta 4 rúculas</td></tr>
+        <tr><td>Semana 5</td><td>Planta 4 alfaces de novo</td></tr>
+        <tr><td>Semana 7</td><td>Colhe primeiras alfaces → Planta 4 novas</td></tr>
+      </tbody>
+    </table>
+    <div class="tip">✅ Alface + Rúcula combinam bem (ciclos similares). Evite misturar hortelã com qualquer coisa — domina o espaço.</div>
+
+    <div class="cta-discrete"><strong>📗 Guia Completo Premium</strong> — capítulo exclusivo sobre tomate cereja, pimentão e morango em hidroponia.</div>
+
+    <h2 class="chapter">Capítulo 8: Receitas com Sua Colheita</h2>
+
+    <div class="recipe-card">
+      <div class="recipe-head">🌿 Pesto de Manjericão</div>
+      <div class="recipe-body">
+        <div>
+          <div class="recipe-label">Ingredientes</div>
+          <ul>
+            <li>2 xícaras de manjericão fresco</li>
+            <li>½ xícara de azeite</li>
+            <li>⅓ xícara de parmesão</li>
+            <li>¼ xícara de castanhas</li>
+            <li>2 dentes de alho</li>
+            <li>Sal a gosto</li>
+          </ul>
+        </div>
+        <div>
+          <div class="recipe-label">Preparo</div>
+          <ol>
+            <li>Bata tudo no liquidificador</li>
+            <li>Armazene em pote de vidro</li>
+            <li>Cubra com azeite (conserva)</li>
+            <li>Dura 2 semanas na geladeira</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <div class="recipe-card">
+      <div class="recipe-head">🥤 Smoothie Verde</div>
+      <div class="recipe-body">
+        <div>
+          <div class="recipe-label">Ingredientes</div>
+          <ul>
+            <li>1 xícara de rúcula</li>
+            <li>1 banana</li>
+            <li>½ maçã</li>
+            <li>200ml de água de coco</li>
+            <li>Gelo</li>
+          </ul>
+        </div>
+        <div>
+          <div class="recipe-label">Preparo</div>
+          <ol>
+            <li>Bata tudo</li>
+            <li>Sirva gelado</li>
+          </ol>
+          <div class="tip" style="margin-top:12px;">Antioxidantes + fibras</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-discrete"><strong>📗 Guia Completo Premium</strong> — mais receitas, dicas de conservação e como montar uma cesta de entrega.</div>
+
+    <!-- ══════════════════════════════════════
+         PARTE 4
+    ═══════════════════════════════════════ -->
+    <h2 class="part-title">Parte 4 — Problemas</h2>
+
+    <h2 class="chapter">Capítulo 9: Troubleshooting</h2>
+
+    <h3 class="section">Folhas Amarelando</h3>
+    <p><strong>Sintoma:</strong> Folhas ficam amarelas, começando pelas mais velhas.</p>
+    <table class="compare-table">
+      <thead><tr><th>Causa</th><th>Solução</th></tr></thead>
+      <tbody>
+        <tr><td>pH fora da faixa</td><td>Mede pH. Se &gt;6.5 ou &lt;5.5: ajusta. Espere 24–48h.</td></tr>
+        <tr><td>Falta de nitrogênio</td><td>Troca solução nutritiva, verifica dose (5ml/L de cada).</td></tr>
+        <tr><td>Falta de luz</td><td>Move para local mais iluminado (mínimo 6h/dia).</td></tr>
+        <tr><td>Água muito quente (&gt;28°C)</td><td>Coloca gelo no reservatório (dentro de saco plástico).</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="section">Raízes Marrons/Escuras</h3>
+    <p><strong>Sintoma:</strong> Raízes não são brancas — estão marrons ou com limo.</p>
+    <p><strong>Causa:</strong> Podridão radicular (falta de oxigênio).</p>
+    <div class="danger">Solução URGENTE — aja imediatamente!</div>
+    <ol class="steps">
+      <li>Verifique a bomba: está ligada? Bolhas abundantes? Se não: troque AGORA.</li>
+      <li>Troque a solução: descarte toda a água, lave o reservatório com água sanitária diluída (1:10), enxágue muito bem.</li>
+      <li>Adicione H₂O₂: 10ml de água oxigenada 10vol para cada 10L. Ajuda na oxigenação e mata bactérias.</li>
+      <li>Monitore: raízes novas devem sair brancas. Se continuar marrom: descarte a planta (não recupera).</li>
+    </ol>
+
+    <h3 class="section">Plantas Não Crescem</h3>
+    <table class="compare-table">
+      <thead><tr><th>Causa</th><th>Solução</th></tr></thead>
+      <tbody>
+        <tr><td>Água quente (&gt;25°C)</td><td>Adiciona gelo ou move para local mais fresco.</td></tr>
+        <tr><td>Falta de luz (&lt;6h/dia)</td><td>Move para janela mais iluminada ou adiciona LED grow.</td></tr>
+        <tr><td>Raízes não tocam água</td><td>Abaixa os copos — fundo deve estar 1–2cm na água.</td></tr>
+        <tr><td>Solução muito concentrada</td><td>Dilui adicionando 50% de água pura. Monitora 48h.</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="section">Algas no Reservatório</h3>
+    <p><strong>Sintoma:</strong> Água verde, limo nas paredes.</p>
+    <p><strong>Causa:</strong> Luz entrando no reservatório.</p>
+    <ol class="steps">
+      <li>Troque a solução nutritiva e limpe o reservatório.</li>
+      <li>Vede entradas de luz: tampa opaca, fita preta nas frestas, cubra furos não usados.</li>
+      <li>Cubra a argila com papel alumínio para bloquear a luz.</li>
+    </ol>
+    <div class="warning">Prevenção: Sempre use recipientes COMPLETAMENTE opacos.</div>
+
+    <div class="cta-discrete"><strong>📗 Guia Completo Premium</strong> — capítulo exclusivo de troubleshooting com 30+ situações e soluções detalhadas.</div>
+
+    <!-- CAP 10 -->
+    <h2 class="chapter">Capítulo 10: Próximos Passos</h2>
+
+    <h3 class="section">Você Conseguiu! 🎉</h3>
+    <p>Se chegou até aqui e colheu sua primeira alface, você já é um cultivador hidropônico.</p>
+
+    <h3 class="section">Germinação de Sementes</h3>
+    <p>Setup básico: bandejas de germinação (R$15) + substrato inerte como lã de rocha (R$25) + sementes (R$5–15/pacote).</p>
+    <ol class="steps">
+      <li>Umedece o substrato</li>
+      <li>Coloca 1–2 sementes por célula</li>
+      <li>Cobre levemente e mantém úmido (borrifa 2x/dia)</li>
+      <li>Germinação em 5–15 dias</li>
+      <li>Transfere para DWC quando tiver 4–6 folhas</li>
+    </ol>
+    <div class="tip">Economia: Muda pronta R$2–3. Semente germinada R$0,30.</div>
+
+    <h3 class="section">Vendendo Sua Produção</h3>
+    <p>Quando considerar: sistema funcionando &gt; 3 meses, produção regular, sobra para a família.</p>
+    <table class="compare-table">
+      <thead><tr><th>Produto</th><th>Seu preço sugerido</th><th>Mercado</th></tr></thead>
+      <tbody>
+        <tr><td>Alface</td><td>R$4–5</td><td>R$6</td></tr>
+        <tr><td>Rúcula (maço)</td><td>R$3–4</td><td>R$5</td></tr>
+        <tr><td>Ervas</td><td>R$5–7</td><td>R$8–10</td></tr>
+      </tbody>
+    </table>
+    <div class="tip">Pequena escala não precisa de legalização. Grande escala: vire MEI e consulte a Vigilância Sanitária local.</div>
+
+    <h3 class="section">Checklist do Cultivador Experiente</h3>
+    <ul class="checklist">
+      <li>3+ colheitas bem-sucedidas</li>
+      <li>Sistema roda 30+ dias sem problemas</li>
+      <li>Sabe ajustar pH de olhos fechados</li>
+      <li>Identifica problemas só olhando</li>
+      <li>Já experimentou 6+ variedades</li>
+      <li>Consegue explicar para um amigo como fazer</li>
+    </ul>
+
+    <hr class="divider">
+
+    <!-- CONCLUSÃO -->
+    <h2 class="chapter">Conclusão: Você Consegue!</h2>
+    <p>Não existe segredo. É seguir os passos, ter paciência nos primeiros dias, e observar suas plantas crescerem.</p>
+    <ul>
+      <li>✅ Primeira vez é sempre a mais difícil. Segundo ciclo você já faz de olhos fechados.</li>
+      <li>✅ Erros fazem parte. Eu perdi plantas, você vai perder também. Não desiste.</li>
+      <li>✅ Começa simples. 4 alfaces num balde. Não tente construir estufa logo de cara.</li>
+    </ul>
+    <p style="margin-top:16px;">Em 30 dias você vai colher sua primeira alface. Aquele momento de cortar, lavar, e comer algo que <strong>VOCÊ cultivou</strong>? Inexplicável. É viciante. É gratificante. É transformador.</p>
+
+    <!-- CTA 2 COM LINK -->
+    <div class="cta-full">
+      <div class="cta-tag">Próximo nível</div>
+      <h3>Guia Completo de Hidroponia Caseira<br>Edição Premium 2026</h3>
+      <p>180 páginas · 20 capítulos · 7 partes essenciais</p>
+      <div class="cta-features">
+        <span class="feature-pill">🌱 Fundamentos</span>
+        <span class="feature-pill">🛠 Construção Prática</span>
+        <span class="feature-pill">💧 Nutrição das Plantas</span>
+        <span class="feature-pill">☀️ Condições Perfeitas</span>
+        <span class="feature-pill">🔧 Manutenção</span>
+        <span class="feature-pill">💰 Colheita & Escala</span>
+        <span class="feature-pill">🚀 Nível Avançado</span>
+      </div>
+      <p><strong style="color:#a8e6bf;">🎁 Bônus exclusivos:</strong> Planilha Premium de Controle · Guia de Fornecedores Brasileiros · Grupo Privado de Cultivadores · Atualizações Gratuitas</p>
+      <p class="cta-price">R$97,00 ou 10x de R$9,70 sem juros | <strong>À vista no Pix: R$87,00</strong></p>
+      <a class="cta-link" href="https://go.hotmart.com/V103949404T" target="_blank">👉 Quero o Guia Completo Premium</a>
+    </div>
+
+    <hr class="divider">
+
+    <!-- SOBRE A AUTORA -->
+    <h2 class="chapter">Sobre a Autora</h2>
+    <div class="about-box">
+      <div class="about-initial">C</div>
+      <div>
+        <p><strong>Cristina Marino</strong> é técnica em agropecuária desde 2016, com mais de 8 anos de experiência na prática em hidroponia caseira e comercial.</p>
+        <p>Já ensinou mais de 5.000 pessoas a começarem seus cultivos através de conteúdo gratuito e pago.</p>
+        <p><strong>Missão:</strong> Tornar a hidroponia acessível, descomplicada e viável para qualquer pessoa — independente de onde mora.</p>
+        <p style="margin-top:12px;">
+          📸 <a href="https://instagram.com/crishidroponiacaseira" style="color:var(--green);">instagram.com/crishidroponiacaseira</a><br>
+          ✉️ <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="c3a0b1aab0abaaa7b1acb3acadaaa2a0a2b0a6aab1a283a4aea2aaafeda0acae">[email&#160;protected]</a><br>
+          🌐 <a href="https://go.hotmart.com/V103949404T" style="color:var(--green);">Guia Completo Premium — Hotmart</a>
+        </p>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+
+  <div class="footer">
+    <strong>💚 Boa Colheita!</strong> — Guia Completo de Hidroponia Caseira para Inicia
